@@ -2,10 +2,14 @@ server:
   port: 2022
 
 spring:
+  # 로컬 값은 gitignore된 application-local.yml에 둡니다 (application-local.yml.example 참고)
+  config:
+    import: optional:classpath:application-local.yml
+  # DB 접속 정보는 환경변수로만 받습니다. 기본값을 두지 않아 값이 없으면 기동 단계에서 실패합니다.
   datasource:
-    url: jdbc:mysql://localhost:3306/justick
-    username: root
-    password: 12345
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     show-sql: true
